@@ -1,0 +1,326 @@
+body {
+    margin: 0;
+    font-family: 'Montserrat', Arial, sans-serif;
+    background: #a79287;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+.background-floral {
+    position: fixed;
+    inset: 0;
+    background: url('') no-repeat center center;
+    background-size: cover;
+    z-index: 0;
+    opacity: 0.7;
+    filter: blur(3px);
+    pointer-events: none;
+    transition: opacity 0.7s;
+}
+.glass {
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(86,97,132,0.15), 0 1.5px 8px rgba(197,90,106,0.09);
+}
+.invitation-card {
+    position: relative;
+    z-index: 1;
+    margin: 64px auto 0 auto;
+    max-width: 400px;
+    padding: 44px 32px 38px 32px;
+    border-radius: 32px;
+    text-align: center;
+    animation: fadeUp 1.2s cubic-bezier(.45,.01,.34,1.01);
+}
+.main-photo {
+    width: 90px;
+    border-radius: 50%;
+    margin: 12px auto 0 auto;
+    box-shadow: 0 2px 10px #c55a6a44;
+    border: 3px solid #c55a6a;
+    display: block;
+}
+.couple-names {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.55em;
+    color: #566184;
+    margin: 0 0 12px 0;
+    letter-spacing: 1px;
+    font-weight: 700;
+    animation: pulse 2s infinite alternate;
+}
+.couple-names span {
+    color: #c55a6a;
+    font-family: inherit;
+}
+@keyframes pulse {
+    from {text-shadow:0 2px 10px #fff;}
+    to {text-shadow:0 2px 18px #c55a6a80;}
+}
+.invitation-card .date {
+    font-size: 1.08em;
+    color: #6b7c98;
+    margin: 10px 0 18px 0;
+}
+.invitation-card .date span {
+    font-size: 1.15em;
+    letter-spacing: 2px;
+    color: #5b5b5b;
+}
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    font-family: 'Montserrat', Arial, sans-serif;
+}
+.countdown div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 56px;
+}
+.countdown span {
+    background: linear-gradient(135deg, #566184 80%, #c55a6a 100%);
+    color: #fff;
+    font-size: 1.18em;
+    font-weight: bold;
+    border-radius: 10px;
+    padding: 10px 0;
+    width: 44px;
+    margin-bottom: 4px;
+    box-shadow: 0 1px 7px #c55a6a22;
+    letter-spacing: 1px;
+    transition: background 0.3s;
+}
+.countdown small {
+    color: #566184;
+    font-size: 0.8em;
+    margin-top: 0px;
+}
+.to-invitee {
+    margin-top: 12px;
+    color: #8a8a8a;
+    font-size: 1em;
+    letter-spacing: 0.5px;
+}
+.to-invitee h3 {
+    color: #c55a6a;
+    font-size: 1.1em;
+    margin-top: 2px;
+    font-family: 'Montserrat', Arial, sans-serif;
+}
+.sidebar {
+    position: fixed;
+    right: 0;
+    top: 110px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 2;
+}
+.sidebar button {
+    background: #fff;
+    color: #566184;
+    border: none;
+    border-radius: 14px 0 0 14px;
+    padding: 14px 24px;
+    font-size: 1em;
+    cursor: pointer;
+    font-family: 'Montserrat', Arial, sans-serif;
+    box-shadow: 0 2px 8px rgba(197,90,106,0.13);
+    transition: background 0.2s, color 0.2s;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.sidebar button:hover, .sidebar button.active {
+    background: #e0e7ef;
+    color: #c55a6a;
+}
+.qr-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(86,97,132,0.11);
+    z-index: 10;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn .6s;
+}
+@keyframes fadeIn {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+.qr-popup.active {
+    display: flex;
+}
+.qr-content {
+    background: rgba(255,255,255,0.98);
+    border-radius: 24px;
+    padding: 36px 24px 22px 24px;
+    text-align: center;
+    box-shadow: 0 4px 24px rgba(86,97,132,0.15);
+    animation: fadeUp .8s;
+}
+.qr-content img {
+    width: 170px;
+    margin-bottom: 20px;
+}
+.close-btn {
+    background: #c55a6a;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 30px;
+    font-size: 1em;
+    cursor: pointer;
+    font-family: 'Montserrat', Arial, sans-serif;
+    margin-top: 10px;
+}
+.close-btn:hover {
+    background: #a13e4d;
+}
+.page {
+    display: none;
+    animation: fadeUp .8s;
+    min-height: 60vh;
+}
+.page.active {
+    display: block;
+}
+.gallery-card, .gift-card, .maps-card, .rsvp-card {
+    max-width: 400px;
+    margin: 60px auto 0 auto;
+    padding: 34px 22px 28px 22px;
+    border-radius: 28px;
+    text-align: center;
+}
+.gallery {
+    display: flex;
+    gap: 16px;
+    margin-top: 18px;
+    justify-content: center;
+}
+.gallery img {
+    width: 90px;
+    border-radius: 16px;
+    box-shadow: 0 2px 10px #56618433;
+    transition: transform 0.35s;
+    cursor: pointer;
+}
+.gallery img:hover {
+    transform: scale(1.08);
+}
+.gift-img {
+    width: 80px;
+    margin: 12px auto 18px auto;
+    display: block;
+}
+.rekening {
+    background: #f5e9ec;
+    color: #c55a6a;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 1.05em;
+    margin: 10px auto 14px auto;
+    max-width: 220px;
+}
+.venue-img {
+    width: 120px;
+    border-radius: 20px;
+    box-shadow: 0 2px 10px #56618433;
+    margin: 10px auto 14px auto;
+    display: block;
+}
+.btn-map {
+    background: #566184;
+    color: #fff;
+    border-radius: 10px;
+    padding: 10px 28px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 1em;
+    transition: background 0.2s;
+}
+.btn-map:hover {
+    background: #c55a6a;
+}
+.detail-map {
+    margin-top: 16px;
+    color: #566184;
+    font-size: 1.05em;
+}
+.rsvp-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 260px;
+    margin: 0 auto;
+}
+.rsvp-card input, .rsvp-card select, .rsvp-card button {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+}
+.rsvp-card button {
+    background: #c55a6a;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+.rsvp-card button:hover {
+    background: #a13e4d;
+}
+footer {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 3;
+    background: rgba(255,255,255,0.97);
+    box-shadow: 0 -2px 10px rgba(86,97,132,0.09);
+    border-top-left-radius: 22px;
+    border-top-right-radius: 22px;
+}
+.footer-menu {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 5px;
+    max-width: 420px;
+    margin: 0 auto;
+}
+.footer-menu button {
+    background: none;
+    border: none;
+    font-size: 1.4em;
+    cursor: pointer;
+    color: #566184;
+    transition: color 0.2s;
+    font-family: 'Montserrat', Arial, sans-serif;
+    outline: none;
+}
+.footer-menu button.active, .footer-menu button:hover {
+    color: #c55a6a;
+}
+.copyright {
+    text-align: center;
+    font-size: 0.98em;
+    color: #a1a1a1;
+    margin-bottom: 7px;
+    letter-spacing: 0.2px;
+}
+@media (max-width: 500px) {
+    .invitation-card, .gallery-card, .gift-card, .maps-card, .rsvp-card {
+        max-width: 98vw;
+        padding: 12vw 2vw 10vw 2vw;
+    }
+    .footer-menu {
+        max-width: 99vw;
+    }
+}

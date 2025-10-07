@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation | Kaesang & Erina</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600&display=swap">
+<link rel="icon" href="cincin.jpg">
+</head>
+<body>
+    <div class="background-floral"></div>
+    <audio id="music" src="wedding-day-154667.mp3" loop></audio>
+    
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <button onclick="toggleMusic()" id="musicBtn" title="Music"><span>🎵</span> MUSIC</button>
+        <button onclick="showQRCode()" title="QR Code"><span>🔳</span> QR CODE</button>
+    </div>
+
+    <!-- QR Code Popup -->
+    <div class="qr-popup" id="qrPopup">
+        <div class="qr-content">
+            <img src="cob2.jpg" alt="QR Code" />
+            <button class="close-btn" onclick="closeQRCode()">Tutup</button>
+        </div>
+    </div>
+    
+    <!-- App Pages -->
+    <div id="app">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <main class="invitation-card glass">
+                <h4>WEDDING INVITATION</h4>
+                <h1 class="couple-names">Kaesang <span>&</span> Erina</h1>
+                <p class="date">Monday<br><span>31 &bull; 10 &bull; 2025</span></p>
+                <div class="countdown">
+                    <div><span id="days">--</span><small>Days</small></div>
+                    <div><span id="hours">--</span><small>Hr</small></div>
+                    <div><span id="minutes">--</span><small>Min</small></div>
+                    <div><span id="seconds">--</span><small>Sec</small></div>
+                </div>
+                <img src="kaesang1.jpg" alt="Pasangan" class="main-photo">
+                <div class="to-invitee">
+                    <p>To</p>
+                    <h3>Fadil Rasyad Alaudin</h3>
+                </div>
+            </main>
+        </section>
+        <!-- Gallery Page -->
+        <section id="gallery" class="page">
+            <div class="gallery-card glass">
+                <h2>Galeri Foto</h2>
+                <div class="gallery">
+                    <img src="kaesang2.jpg" alt="Foto 1">
+                    <img src="kaesang3.png" alt="Foto 2">
+                    <img src="kaesang4.jpg" alt="Foto 3">
+                </div>
+            </div>
+        </section>
+        <!-- Gift Page -->
+        <section id="gift" class="page">
+            <div class="gift-card glass">
+                <h2>Kirim Hadiah</h2>
+                <img src="gift.jpg" alt="Hadiah" class="gift-img">
+                <p>Jika ingin berbagi kebahagiaan, bisa transfer ke:</p>
+                <div class="rekening">
+                    <b>Bank Mandiri</b><br>
+                    <span>123-456-7890</span><br>
+                    a.n Fadil Rasyad Alaudin
+                </div>
+                <p>Atau scan QR di samping.</p>
+            </div>
+        </section>
+        <!-- Maps Page -->
+        <section id="maps" class="page">
+            <div class="maps-card glass">
+                <h2>Lokasi Acara</h2>
+                <img src="Engku-Putri-Batam-Center.jpg" alt="Venue" class="venue-img">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.123456789!2d106.8166667!3d-6.2000000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f1a00b9f1e1b%3A0x123456789abcdef!2sHotel+Grand+Sakura!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" 
+                    width="100%" height="200" style="border:0;" allowfullscreen loading="lazy"></iframe>
+                <div class="detail-map">
+                    <p>Alun-Alun Engku Putri Batam</p>
+                    <a href="https://maps.app.goo.gl/6oAeNiz3Rbu1NVso9" target="_blank" class="btn-map">Buka di Google Maps</a>
+                </div>
+            </div>
+        </section>
+        <!-- RSVP Page -->
+        <section id="rsvp" class="page">
+            <div class="rsvp-card glass">
+                <h2>Konfirmasi Kehadiran</h2>
+                <form id="rsvpForm">
+                    <input type="text" placeholder="Nama Anda" required>
+                    <select required>
+                        <option value="">Pilih Kehadiran</option>
+                        <option value="hadir">Hadir</option>
+                        <option value="tidak">Tidak Hadir</option>
+                    </select>
+                    <button type="submit">Kirim</button>
+                </form>
+                <p>Atau <a href="https://wa.me/6281234567890" target="_blank">konfirmasi via WhatsApp</a></p>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Footer Menu Navigation -->
+    <footer>
+        <nav class="footer-menu">
+            <button onclick="goPage('home')" title="Home"><span>🏠</span></button>
+            <button onclick="goPage('gallery')" title="Gallery"><span>💍</span></button>
+            <button onclick="goPage('gift')" title="Gift"><span>🎁</span></button>
+            <button onclick="goPage('maps')" title="Maps"><span>📍</span></button>
+            <button onclick="goPage('rsvp')" title="RSVP"><span>📧</span></button>
+        </nav>
+        <p class="copyright">&copy; 2025 Kaesang & Erina | Made with ♥</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
